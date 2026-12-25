@@ -1,0 +1,3 @@
+reproduce/replay/**/*.csv -text whitespace=cr-at-eol
+reproduce/replay/**/*.json -text
+reproduce/replay/**/*.gz -text

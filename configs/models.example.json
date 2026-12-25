@@ -1,0 +1,32 @@
+{
+  "extractor": {
+    "base_url": "http://localhost:8000/v1",
+    "model": "Qwen3.5-9B",
+    "api_key_env": "QWEN_API_KEY",
+    "timeout": 180
+  },
+  "planner": {
+    "base_url": "http://localhost:8000/v1",
+    "model": "Qwen3.5-9B",
+    "api_key_env": "QWEN_API_KEY",
+    "timeout": 180
+  },
+  "embedding": {
+    "base_url": "http://localhost:8001/v1",
+    "model": "Qwen3-Embedding-0.6B",
+    "api_key_env": "EMBEDDING_API_KEY",
+    "timeout": 180
+  },
+  "reranker": {
+    "base_url": "http://localhost:8002/v1",
+    "model": "BAAI/bge-reranker-v2-m3",
+    "api_key_env": "RERANKER_API_KEY",
+    "timeout": 180
+  },
+  "reader": {
+    "base_url": "http://localhost:8003/v1",
+    "model": "deepseek-v4.1-flash",
+    "api_key_env": "READER_API_KEY",
+    "timeout": 180
+  }
+}

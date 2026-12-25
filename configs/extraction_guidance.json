@@ -1,0 +1,694 @@
+[
+  {
+    "cluster_id": 1,
+    "protocol": {
+      "intent_id": "c15d320b",
+      "intent_name": "Historical Figure Death Context Retrieval",
+      "description": "The user seeks specific contextual details regarding the death of historical figures, authors, artists, and leaders. Queries often involve identifying the city or region of death, the date of death, or secondary attributes of that location (e.g., population, founding date, current mayor, nearby bodies of water, or local institutions) to answer complex multi-hop questions.",
+      "guiding_questions": [
+        "In what city or region did the specific historical figure, author, or artist die?",
+        "What is the date or year of death for the person associated with the specific work or event mentioned?",
+        "What are the demographic, geographic, or administrative details (e.g., population, mayor, founding date) of the location where the figure died?",
+        "What specific attribute or event is associated with the city or region where the figure passed away?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Person (Historical Figure, Author, Artist, Leader)",
+          "City",
+          "Region/County/State",
+          "Date of Death",
+          "Work/Creation (Book, Painting, Film)"
+        ],
+        "relations": [
+          "died_in",
+          "created_work",
+          "located_in",
+          "has_attribute",
+          "followed_by",
+          "named_after"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for biographical details unrelated to death (e.g., 'What did they think of the man...'), queries about fictional characters unless explicitly linked to real-world locations, and queries where the primary intent is about the location itself rather than the person's death context."
+    }
+  },
+  {
+    "cluster_id": 2,
+    "protocol": {
+      "intent_id": "46d1684c",
+      "intent_name": "Corporate Lifecycle & Founding Event Extraction",
+      "description": "Extract specific temporal milestones (founding, inception, dissolution, end of operations, reorganization) for entities identified through complex multi-hop reasoning chains involving products, patents, media, military branches, and organizational hierarchies.",
+      "guiding_questions": [
+        "When was the entity founded, established, or incorporated?",
+        "When did the entity cease to exist, dissolve, go out of business, or end operations?",
+        "What specific event (e.g., merger, acquisition, product launch) marked the beginning or end of the entity's existence?",
+        "Who founded or established the entity, and what was their role?",
+        "How long did the entity operate before its termination or transformation?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Company",
+          "Organization",
+          "Military Branch",
+          "Agency",
+          "Publisher",
+          "Manufacturer"
+        ],
+        "relations": [
+          "founded_by",
+          "dissolved_by",
+          "produced",
+          "distributed",
+          "employed",
+          "owned_by"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for personal biographical dates (birth/death of individuals), specific product release dates unrelated to company lifecycle, geographical locations, or definitions of acronyms unless directly tied to an organizational founding event."
+    }
+  },
+  {
+    "cluster_id": 3,
+    "protocol": {
+      "intent_id": "c2aa593d",
+      "intent_name": "Music Industry Entity & Career Timeline Retrieval",
+      "description": "The user seeks specific factual data regarding musicians, bands, and record labels, focusing on their formation dates, record label affiliations, birthplaces, citizenship, military service, and career milestones (e.g., first albums, collaborations, genre shifts).",
+      "guiding_questions": [
+        "What record label is associated with the artist who performed [Song/Album]?",
+        "When was the band [Band Name] formed or founded?",
+        "Where was the performer of [Song/Album] born or what is their country of citizenship?",
+        "What military branch did the artist [Artist Name] serve in?",
+        "Who collaborated with the band [Band Name] or what genre did they shift away from?"
+      ],
+      "target_schema": {
+        "entities": [
+          "MusicArtist",
+          "MusicBand",
+          "RecordLabel",
+          "City",
+          "Country",
+          "MilitaryBranch"
+        ],
+        "relations": [
+          "performed",
+          "signed_with",
+          "formed_in",
+          "born_in",
+          "citizenship_of",
+          "served_in",
+          "collaborated_with",
+          "genre_of"
+        ]
+      },
+      "noise_filter": "Exclude queries asking for subjective opinions, creative writing prompts, general music theory explanations, or queries unrelated to specific artist/band metadata (e.g., 'How does Kanye draw inspiration...', 'What spirits are associated with Shintoism...'). Filter out queries about non-music entities unless directly tied to a specific artist's biography (e.g., specific cities of birth). Remove queries asking for the 'most influential' artist or subjective rankings."
+    }
+  },
+  {
+    "cluster_id": 4,
+    "protocol": {
+      "intent_id": "2c15635e",
+      "intent_name": "Conflict Chronology and Geopolitical Impact",
+      "description": "Determine the start dates, end dates, and specific battle locations of historical conflicts (WWI, WWII, Cold War, Civil Wars) involving specific nations, military branches, or historical figures, often linking these events to subsequent geopolitical shifts, regime changes, or international alliances.",
+      "guiding_questions": [
+        "When did the conflict involving [Entity A] begin or end?",
+        "Where was the initial offensive or major battle of [Conflict X] stopped?",
+        "How did [Country Y] join the Allies or surrender during [War Z]?",
+        "What was the geopolitical consequence (e.g., regime change, annexation) of the conflict involving [Entity A]?",
+        "Who led the military forces of [Country X] during the [Specific War]?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Conflict/War",
+          "Country/Nation",
+          "Military Branch/Force",
+          "Historical Figure/Leader",
+          "Battle/Event",
+          "Political Regime"
+        ],
+        "relations": [
+          "involved_in",
+          "led_by",
+          "occurred_in",
+          "resulted_in",
+          "joined_alliance",
+          "surrendered_to"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for personal trivia (e.g., birth dates of specific individuals unrelated to the conflict's outcome), specific product origins (e.g., 'country where Kleicha is made'), or unrelated historical timelines (e.g., Roman garrison withdrawals) unless directly tied to the primary conflict's geopolitical context."
+    }
+  },
+  {
+    "cluster_id": 5,
+    "protocol": {
+      "intent_id": "afffe0b4",
+      "intent_name": "Locate Administrative County via Multi-Hop Entity Traversal",
+      "description": "Determine the specific county containing a target entity by traversing a chain of relationships (e.g., Entity -> City/Town -> State/Province -> County, or Entity -> County -> Bordering County). Queries often involve identifying the county of a radio station, a person's birth/death place, a geographic feature, or a bordering county relative to a known location.",
+      "guiding_questions": [
+        "What is the county containing [Entity]?",
+        "Which county borders the county where [Entity] is located?",
+        "In what county is the city/town where [Entity] is located?",
+        "What is the county seat of the county containing [Entity]?",
+        "Which county shares a border with the county that contains [Entity]?"
+      ],
+      "target_schema": {
+        "entities": [
+          "County",
+          "City",
+          "Town",
+          "Village",
+          "Radio Station",
+          "Person",
+          "State",
+          "Province",
+          "Country",
+          "Body of Water",
+          "Road/Motorway"
+        ],
+        "relations": [
+          "located_in",
+          "contains",
+          "borders",
+          "shares_border_with",
+          "capital_of",
+          "seat_of",
+          "licensed_in",
+          "birthplace_of",
+          "deathplace_of",
+          "named_after"
+        ]
+      },
+      "noise_filter": "Exclude queries asking for population statistics, average income, election dates, specific historical events, or general definitions of terms unless they are strictly used to identify a location for the primary intent."
+    }
+  },
+  {
+    "cluster_id": 6,
+    "protocol": {
+      "intent_id": "98be08ab",
+      "intent_name": "Economic Profile & Currency History of African Nations",
+      "description": "Retrieve comprehensive economic data (GDP, debt-to-GDP, currency history, oil/GDP ratios) and specific political/social statistics (population, religion, HIV rates, satellite launches) for African countries, particularly Nigeria (the 'Giant of Africa') and other nations with significant trade ties to the US.",
+      "guiding_questions": [
+        "What is the current debt-to-GDP ratio and official currency history for the largest economy in Africa?",
+        "When did the country known as the 'Giant of Africa' launch its fourth satellite and become a member of OPEC?",
+        "What percentage of the GDP in the West African nation with the capital Abuja is derived from oil?",
+        "How did the European Union rank the economy of the country where the Rhine forms a border with, other than the country they filmed scenes with Detlef Bothe?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Country",
+          "Currency",
+          "Economic Indicator",
+          "Political Entity",
+          "Natural Resource",
+          "International Organization"
+        ],
+        "relations": [
+          "has_currency",
+          "has_debt_to_gdp_ratio",
+          "is_member_of",
+          "produces_resource",
+          "ranked_by",
+          "located_in"
+        ]
+      },
+      "noise_filter": "Exclude queries regarding US domestic policy, European Union internal structures unrelated to African trade partners, specific celebrity biographies, film locations, and non-African economic entities unless they serve as a comparative reference point for African nations."
+    }
+  },
+  {
+    "cluster_id": 7,
+    "protocol": {
+      "intent_id": "12e7b6e7",
+      "intent_name": "Historical Figure & Entity Attribute Retrieval",
+      "description": "The user seeks specific attributes (birth/death years, professions, locations, family relations, political affiliations, works) of historical figures, religious leaders, artists, and political entities, often using complex multi-hop reasoning involving organizations, locations, or specific events.",
+      "guiding_questions": [
+        "What are the birth and death years of the person who [specific action or quote]?",
+        "What is the profession or field of work of the individual associated with [specific theory, book, or invention]?",
+        "Which organization, location, or political party is linked to the person who [specific historical event or role]?",
+        "What is the relationship (e.g., spouse, parent, child) between [Person A] and [Person B]?",
+        "When did [Event/Organization] occur or begin, and who was the key figure involved?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Historical Figure",
+          "Religious Leader",
+          "Political Party",
+          "Geographic Location",
+          "Organization/Institution",
+          "Artistic Work"
+        ],
+        "relations": [
+          "born_in",
+          "died_in",
+          "profession_of",
+          "member_of",
+          "parent_of",
+          "created_work"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for fictional character actors (e.g., 'Who plays... in Sons of Liberty'), questions about specific mosaic dates in obscure churches, or queries regarding the 'Wall of Separation' phrase in the Constitution, as these represent specific trivia or legal trivia rather than general historical entity retrieval."
+    }
+  },
+  {
+    "cluster_id": 8,
+    "protocol": {
+      "intent_id": "61897513",
+      "intent_name": "Historical Chronology & Political Entity Lifecycle",
+      "description": "Determine specific dates, eras, or durations related to the formation, dissolution, independence, colonization, annexation, or political status changes of nations, empires, and administrative regions, often utilizing complex indirect references to identify the target entity.",
+      "guiding_questions": [
+        "When did [Entity] become independent, join a union, or dissolve?",
+        "What year did [Event/Person] occur in the country where [Landmark/Person] is located?",
+        "When did [Colonizer] take control of or colonize [Region/Country]?",
+        "What marked the beginning or end of the reign of [Empire/Regime]?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Country",
+          "Empire",
+          "Region",
+          "Administrative_Territory",
+          "Political_Union",
+          "Historical_Event"
+        ],
+        "relations": [
+          "became_independent_of",
+          "colonized_by",
+          "joined_union",
+          "dissolved_into",
+          "annexed_by",
+          "located_in_continent"
+        ]
+      },
+      "noise_filter": "Exclude queries asking for languages spoken, native flora/fauna, specific sports statistics, movie release dates, or cultural definitions unless they are strictly used as a proxy to identify a specific country or region for a chronological query."
+    }
+  },
+  {
+    "cluster_id": 9,
+    "protocol": {
+      "intent_id": "b1711ad9",
+      "intent_name": "Genealogical and Professional Kinship Retrieval",
+      "description": "The user seeks to identify family members (spouses, parents, children, siblings) of specific individuals, where those individuals are defined by their professional achievements, artistic works, political roles, or historical significance.",
+      "guiding_questions": [
+        "Who is the [relative] of the person who [created/directed/starred in] [Work/Role]?",
+        "What is the [family/political party] of the [relative] of the person who [created/directed/starred in] [Work/Role]?",
+        "Who is the [relative] of the [relative] of the person who [created/directed/starred in] [Work/Role]?",
+        "What is the [nationality/citizenship] of the [relative] of the person who [created/directed/starred in] [Work/Role]?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Person",
+          "Work",
+          "Family",
+          "Political Party",
+          "Nationality",
+          "Historical Event"
+        ],
+        "relations": [
+          "created_by",
+          "directed_by",
+          "starred_in",
+          "wrote",
+          "composed",
+          "is_parent_of",
+          "is_spouse_of",
+          "is_sibling_of",
+          "is_child_of",
+          "is_member_of",
+          "is_citizen_of",
+          "defeated"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for dates of birth/death, specific titles of works, or general biographical facts not involving kinship chains. Exclude queries where the target entity is defined solely by a vague description without a specific work or role anchor."
+    }
+  },
+  {
+    "cluster_id": 10,
+    "protocol": {
+      "intent_id": "66910213",
+      "intent_name": "Cross-Domain Entity Attribute Retrieval",
+      "description": "The user seeks to retrieve specific attributes (languages spoken, population counts, historical events, legal traditions, geographic origins) of diverse entities (people, countries, films, organizations, languages) by navigating complex multi-hop relationships defined in the input queries.",
+      "guiding_questions": [
+        "What specific attribute (e.g., language, population, legal system) is the user asking for regarding the target entity?",
+        "What is the chain of relationships required to identify the target entity from the initial query terms?",
+        "Does the query require filtering by time period, location, or specific sub-groups (e.g., 'least radicalized faction')?",
+        "Is the target entity a person, a country, an organization, or a cultural artifact (film/book)?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Person",
+          "Country",
+          "Film/Work",
+          "Organization/Agency",
+          "Language",
+          "Historical Event"
+        ],
+        "relations": [
+          "person_spoken_language",
+          "country_population",
+          "film_director",
+          "organization_jurisdiction",
+          "entity_birthplace",
+          "historical_event_location"
+        ]
+      },
+      "noise_filter": "Filter out queries containing specific proper nouns that act as distractors (e.g., 'Koyelaanchal', 'Schiff test', 'Panizzi lectures', 'Train to Pakistan', 'Renana Jhabvala', 'Teesri Manzil', 'Emanuelle', 'Executioners from Shaolin', 'POJ', 'Windows', 'Zen', 'Urtica dioica', 'Daniel Houghton', 'Bantu', 'Soviet', 'Freemasons', 'Scandinavia', 'Great Persecution', 'Zhao Hejing', 'Xu', 'Xing Xin', 'Wei Xin', 'Nan Lin', 'Ma Mingyu', 'Cao Yongjing', 'Liangping District', 'Qijiang District', 'Fuling Stadium', 'Yubei District', 'Dazu district', 'Caiyuanba Bridge', 'Wuxi County', 'Shizhu Tujia Autonomous County', 'Look for a Star', 'Pedicab Driver', 'Sophie Leung', 'O'Che 1867', 'Au Kam San', 'Chui Sai Cheong', 'Lai Kin Ian', 'Coloane Park', 'Caviana', 'Jari River', 'Juruá River', 'Chatra Lok Sabha constituency', 'Kurt Frederick', 'Zepherinus Joseph', 'Nathan Justin', 'Francis Lastic', 'Jonel Scott', 'Avedik', 'Marmnamarz', 'Bazmavep', 'Handes Amsorya', 'Jean Tatlian', 'Eva Rivas', 'Massis', '1in.am', 'Sheram', 'Tlgadintsi', 'Siamanto', 'Sahakdukht', 'Qélé, Qélé', 'Zori Balayan', 'Stepan Malkhasyants', 'Voskan Yerevantsi', 'Chumbai Valley', 'Guam', 'Shintoism', 'Pinterest', 'After the Sunset', 'The Black Moses', 'Jean-René Saulière', 'National Center for the Analysis of Violent Crime', 'WAYV', 'WNJN-FM', 'To My Surprise', 'Swiss people', 'Melodymag', 'Shervin', 'Maybudi', 'The Marionettes', 'Entekhab', 'IRIB Ofogh', 'IRIB Amoozesh', 'Zafarnamah', 'Mahsati', 'Khaqani', 'Ahmad Shamloo', 'Jila Baniyaghoob', 'Mohammad Hejazi', 'Iranshenasi', 'Sarmad Kashani', 'Asadi Tusi', 'Saboktakin Saloor', 'BBC', 'Yiu Yung-chin', 'Ming', 'Balep korkun', 'Monpa', 'Qiang', 'Lhoba', 'Lhasa', 'Marpa Lotsawa', 'Phison', 'The Legendary Siblings', 'Talpan', 'Tulpan', 'Yevgenyevka', 'Esik', 'Alga', '.kz', 'Lake Aike', 'Shevchenko mine', 'Kharasan mine', 'Karatau mine', 'Lake Kamyslybas', 'Beyneu District', 'Vostok Stadium', 'Slavic minority', 'Astana Arena', 'FC Zhetysu', 'FC Yassi', 'Voskhod mine', 'Andrey Gavrilov', 'Tselinograd District', 'Emil River', 'Svetlana Zalevskaya', 'Sary-Arka Airport', 'Varvara mine', 'Bugun river', 'Sergey Borisenko', 'The Wild East', 'Kyzylzhar District', 'FC Kyzylzhar', 'Akdala mine', 'Yevgeniya Yermakova', 'Ural River', 'Nur-Astana Mosque', 'Vitaliy Lilichenko', 'Vladislav Belan', 'Victims of Yalta', 'Al-Bireh', 'Brummana', 'Byblos Port', 'K.Maro', 'Roger Feghali', 'Sowar', 'Burj el-Shemali', 'Niha Bekaa', 'Al-Nabi Shayth', 'Waikerí people', 'Bailadores', 'Guárico', 'Biruaca', 'Yaritagua', 'Venevisión', 'Bruzual', 'Miranda', 'Girardot', 'Sifontes', 'Jiménez', 'Baruta', 'Wasana', 'Urelu', 'Ludwik Szymon Gutakowski', 'Luis Villafane', 'Ramon Sandin', 'Sammy Fuentes', 'Alexis Chiclana', 'Hurricane Maria', 'The Sing-Off', 'Karel Stibor', 'Myra', 'Burcu Düner', 'Ephesus', 'Nødhavn Ved Norskekysten', 'Faces Down', 'Erik Lie', 'Mons Lie', 'Burning', 'On Christmas Day', 'In Love with an Angel', 'Brand', 'Norma', 'Yours Fatefully', 'StarHub', 'The Cathay', 'The Insomniac', 'The Unbeatables I', 'The CentrePoint', 'SingHealth', 'Novena', 'Ladang', 'C.L.I.F.', 'Comcentre', 'Senoko', 'Yale-NUS', 'Westgate', 'Paya Lebar', 'Pula Busing', 'CIS 50MG', 'Potong Pasir', 'Sang Nila Utama', 'Double Bonus', 'DHL Balloon', 'FH-2000 howitzer', 'Marina Boulevard', 'North Region', 'The Golden Pillow', 'Animation Nation', 'Bernard Tan', 'IF Sibbo-Vargarna', 'Hollihaka district', 'Nightwish', 'Jaakko Tähtinen', 'Valtra', 'Mieskuoro Huutajat', 'Johannes Leche', 'Dorothy', 'Wizard of Oz', 'Carlos Villa', 'Yusufari', 'Forcados', 'Gashua', 'Harrysong', 'Ferronigerite-2N1S', 'Nsibidi', 'Nkwerre', 'Zazzau', 'Massimo Baistrocchi', 'Yemisi Ransome-Kuti', 'Giant of Africa', 'Dr Babatunde Osotimehin', 'Abuja', 'All About Ah-Long', 'Police Story 2', 'Shiraz', 'Xenophon', 'Armenia', 'Caviana', 'Delem', 'Iporá', 'Amazon Symphony', 'Serra Do Mel', 'Cilada.com', 'Guapo', 'Guapó', 'Vicentinopolis', 'Robotboy', 'Martin', 'Game pie', 'Purple Martins', '2009 Australian Open – Boys' Doubles', 'After the Morning', 'Never in a Million Years', 'Somalia', 'Arabia', 'Dera', 'Ferfer', 'Golocha', 'Gololcha', 'I Not Stupid Too', 'Juliana', 'Purmerbuurt', 'Karin Thomas', 'Wengen', 'Otto Furrer', 'Fränzi Aufdenblatten', 'Je vais me marier, Marie', 'Detlef Bothe', 'Spectre', 'The Rhine', 'Aschenbrodel', 'Prinz Methusalem', 'Der lustige krieg', 'Alice Polka', 'Alexander Zahlbruckner', 'The Legend of the Lost', 'Air Greenland', 'Best Of', 'Bengt Lagerberg', 'Live and Learn', 'Love me love me say that you love me', 'Don't Blame Your Daughter', 'Very', 'Anastasios Papaligouras', 'Be Someone Else', 'A força está em nós', 'Roma station', 'Cabo Ruivo', 'Manuel John Johnson', 'Mapado', 'Hello Love', 'Champagne-Ardenne', 'Tikhaya Sosna', 'Harsewinkel', 'Majorca', 'Galdhøpiggen', 'Gelderland', 'Friesland', 'Issy-les-Moulineaux', 'Ebro', 'Schreckhorn', 'Queen', 'Now and Live', '66 individuals', 'Saratoga', '1970s', 'Privilege', 'Velvet Donkey', 'Chopin', 'Embassy of France', 'Leksaksmuseet', 'Alfred Nobel', 'Herman Lindqvist', 'Leif Westerberg', 'Emil Forselius', 'We Want the Colonels', 'Casanova 70', 'With the Century', 'Kim Pyong-il', 'KPA', 'Ride On', 'Ordinary Man', 'Paddy on the Road', 'The Iron Behind the Velvet', 'Out There', 'Snapshots', 'Singled Out', 'Stuff', 'Yola', 'The Horsemen', 'Ever After', 'Princess Fadia', 'Svalutation', 'Yuppi du', 'Así', 'Hablame Como La Lluvia', 'Gustavo Macías Zambrano', 'David Lara Compean', 'Diocese of Charlotte', 'Birthday Letters', 'Remains of Elmet', 'Shakespeare and the Goddess of Complete Being', 'Milton's divorce tracts', 'Milton's 1645 Poems', 'Doctrine and Discipline of Divorce', 'Kuzbass', 'GT-76', 'IK Tellus', 'Helenelunds IK', 'IK Sirius BK', 'The Alchemist', 'The Devil is an Ass', 'Oberon, the Faery Prince', 'Some Like it Hot', 'finding dory', 'Uncle Tungsten', 'The Mind's Eye', 'Seeing Voices', 'Logan', 'Amin', 'evaporation', 'Marooned', 'Kleicha', 'Songs of Myland', 'Sinha Basnayake', 'Tito', 'Chopiniana', 'Kseniya Boguslavskaya', 'Symphony No. 1 in E major', 'Andrey II of Vladimir', 'Valentino', 'Two Fates', 'Philippe Panet', 'Redpath Sugar', 'Spectacle', 'North', 'Spike', '2 1/2 Years', 'This Year's Model', 'Jake's Progress', 'Resume', 'Orchestra', 'Pendulum', 'Chorus', 'Yellow Fields', 'Little Movements', 'Silent Feet', 'Colours of Chloe', 'The Following Morning', 'Later That Evening', 'Endless Day', 'Fluid Rustle', 'Léon Diguet', 'The Feature', 'Small Dark Spot', 'Wolf Moon', 'Odayil Ninnu', 'Flora Steiger-Crawford', 'Rice Rhapsody', 'International College', 'Tebicuary River', 'São Lourenço River', 'Avianca Holdings', '1989 Copa América', '2002 World Cup', 'The Woman Taken', 'Apache helicopters', 'Jörg van Nieuwenhuijzen', 'Cycle of Violence', 'Chinese take out box', 'Daniel Majstorovic', 'Pontus Segerström', 'John III', 'I Love America', 'Wengen', 'Fränzi Aufdenblatten', 'Otto Furrer', 'Karin Larsson', 'Best Of', 'Bengt Lagerberg', 'Live and Learn', 'Aschenbrodel', 'Korolyov', 'Eduard Rozovsky', 'Sergei Vronsky', 'Gotham', 'The Office', 'Andy', 'The Crimson Pirate', 'Open Water', 'Descente aux enfers', 'Saint Martin', 'Turks and Caicos', 'Aruba', 'Modicus', 'Prazeres', 'Philipsburg', 'Bowl of Hygieia', 'Philadelphia plan', 'Libya', 'Igor Sacharow-Ross', 'Nikifor Popov', 'Sergei Kruglov', 'Al-Mu'tamid', 'Uday Hussein', 'Qusay Hussein', 'Sue Simmons', 'Jamaicans', 'Mafadi', 'Azania', 'Rugops', 'Nyamuragira', 'Sobat River', 'White Nile', 'Table Mountain', 'Persia', 'Brooklyn South', 'Den vita duvanis', 'Ghee', 'Isostar', 'Plumiferos', 'Juan Pardo', 'Statue of Liberty', 'Wilfrid Derome', 'The Map and the Territory', 'Irreemplazable', 'Qiu Shihua', 'KOFI', 'Gregorio Marañón', 'Freemasonry', 'Diamonds', 'Spectre', 'Prince of Thieves', 'Film4', 'Eddie & the Gang with No Name', 'Cycle of Violence']"
+    }
+  },
+  {
+    "cluster_id": 11,
+    "protocol": {
+      "intent_id": "4c6d8d89",
+      "intent_name": "University Entity & Attribute Retrieval",
+      "description": "The user seeks specific factual attributes (founding dates, enrollment numbers, locations, rankings, types, memberships) of universities and colleges, often identified indirectly through associated entities such as notable alumni, employers, specific buildings, or cultural artifacts.",
+      "guiding_questions": [
+        "What is the founding year of the university attended by [Person/Entity]?",
+        "What is the total enrollment at the university where [Person/Entity] is employed or educated?",
+        "In which city or country is the main campus of the university associated with [Person/Entity] located?",
+        "What type of institution (e.g., public, private, research) is the university where [Person/Entity] studied?",
+        "What consortium or group of schools is the university attended by [Person/Entity] a member of?"
+      ],
+      "target_schema": {
+        "entities": [
+          "University",
+          "College",
+          "Alumni",
+          "Notable Person",
+          "Building",
+          "Organization"
+        ],
+        "relations": [
+          "attended",
+          "employed_by",
+          "located_in",
+          "founded_by",
+          "is_member_of",
+          "is_instance_of"
+        ]
+      },
+      "noise_filter": "Filter out queries regarding specific film plots, unrelated historical events, or questions about non-educational institutions (e.g., museums, hospitals) unless they are explicitly linked to a university in the query context."
+    }
+  },
+  {
+    "cluster_id": 12,
+    "protocol": {
+      "intent_id": "dd55c706",
+      "intent_name": "Geographic Knowledge & Entity Resolution",
+      "description": "The user seeks to resolve complex, multi-hop geographic queries involving specific locations (cities, islands, rivers, countries), their historical or administrative contexts, and associated entities (celebrities, films, organizations, natural features). The intent requires identifying a primary location from a set of descriptive clues and retrieving specific attributes (coordinates, borders, history, related entities) or performing comparative analysis between regions.",
+      "guiding_questions": [
+        "What is the specific geographic entity (city, country, region) described by the provided historical, administrative, or descriptive clues?",
+        "What specific attribute (e.g., bordering body of water, founding date, population, highest point) is requested for the identified geographic entity?",
+        "How does the target location relate to other named entities (e.g., 'river crossed by X', 'island near Y') to confirm its identity?",
+        "What is the historical or administrative context (e.g., 'named after', 'colonized by', 'part of empire') associated with the target location?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Geographic Location (City, Country, Region, Island, River, Mountain Range)",
+          "Historical Event or Period",
+          "Named Person (Explorer, Politician, Artist, Author)",
+          "Administrative Division (State, Province, Department, Colony)",
+          "Natural Feature (Waterfall, Glacier, Volcano, Forest)",
+          "Organization or Institution (Government, Museum, Trade Union)"
+        ],
+        "relations": [
+          "located_in",
+          "borders",
+          "named_after",
+          "contains",
+          "source_of",
+          "discovered_by"
+        ]
+      },
+      "noise_filter": "Filter out queries that are purely hypothetical, contain fictional place names without real-world counterparts, or ask for subjective opinions rather than factual geographic data. Ignore redundant phrasing (e.g., 'on a map', 'in earth years') that does not alter the core entity resolution task."
+    }
+  },
+  {
+    "cluster_id": 13,
+    "protocol": {
+      "intent_id": "a9753a84",
+      "intent_name": "Identify Political Leaders and Officials via Geographic/Entity Context",
+      "description": "The user seeks to identify specific political figures (Prime Ministers, Presidents, Ministers, Speakers, Chiefs of Justice) by providing indirect context such as the location of a specific district, city, landmark, or entity within a country, often requiring multi-hop reasoning to resolve the location to the country and then to the official.",
+      "guiding_questions": [
+        "How do I find the current Prime Minister of the country containing [Specific District/City/Landmark]?",
+        "Who holds the office of [Specific Ministry/Role] in the nation where [Specific Entity/Location] is located?",
+        "What is the name of the [Specific Official] for the country that includes [Specific Region/Feature]?",
+        "Who was the [Specific Historical Role] of the country where [Specific Event/Person/Place] occurred?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Country",
+          "Political Official (Prime Minister, President, Minister, Speaker, Chief Justice)",
+          "Geographic Entity (District, City, Landmark, Region)",
+          "Political Party",
+          "Historical Event/Period"
+        ],
+        "relations": [
+          "located_in",
+          "holds_office_in",
+          "serves_as",
+          "is_citizen_of",
+          "precedes",
+          "succeeds"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for general definitions of political terms, historical facts not tied to a specific location-based lookup, or queries regarding non-political entities (e.g., vegetation types, film directors) unless they serve as a unique identifier for a country in a political context."
+    }
+  },
+  {
+    "cluster_id": 14,
+    "protocol": {
+      "intent_id": "60d8667c",
+      "intent_name": "Entertainment Entity Attribute & Cross-Reference Retrieval",
+      "description": "The user seeks specific attributes (dates, languages, awards, roles, creators, networks) of entertainment entities (TV shows, movies, books, artists) by using complex, multi-hop queries that link entities through their relationships (e.g., 'Who plays the author of X in Y?', 'What network aired the show featuring character Z?'). The intent involves navigating a knowledge graph to find facts about one entity based on its connection to another.",
+      "guiding_questions": [
+        "What specific attribute (date, role, award, network) is requested for a specific entertainment entity?",
+        "How can I find information about Entity A by first identifying its relationship to Entity B?",
+        "Which network, creator, or cast member is associated with a specific show, movie, or character?",
+        "What is the production history (filming dates, awards, original broadcaster) of a specific series or film?"
+      ],
+      "target_schema": {
+        "entities": [
+          "TV Show",
+          "Movie",
+          "Book/Novel",
+          "Actor/Performer",
+          "Director/Writer",
+          "Broadcast Network"
+        ],
+        "relations": [
+          "stars_in",
+          "created_by",
+          "aired_on",
+          "based_on",
+          "played_role_in",
+          "won_award_for",
+          "filming_location",
+          "original_broadcaster"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for general definitions, simple factual lookups without cross-referencing (e.g., 'When was Greys Anatomy filmed?' without a specific season context), and queries unrelated to entertainment media (e.g., political history, sports statistics, or general geography not tied to a specific show/movie context)."
+    }
+  },
+  {
+    "cluster_id": 15,
+    "protocol": {
+      "intent_id": "2047b15c",
+      "intent_name": "US Statehood & Governance Protocol",
+      "description": "Captures user intent to retrieve specific historical dates, political figures, and administrative details regarding the formation, admission, and governance of United States states, often utilizing indirect references (e.g., pop culture, geography, or specific landmarks) to identify the target state.",
+      "guiding_questions": [
+        "When did the state containing [landmark/person/event] become part of the United States?",
+        "Who was the president when [state identifier] achieved statehood?",
+        "What is the current status of [governance topic] in the state where [identifier] is located?",
+        "When did the state where [identifier] is located change its laws regarding [topic]?",
+        "Who held the position of [role] in the state associated with [identifier]?"
+      ],
+      "target_schema": {
+        "entities": [
+          "US_State",
+          "Historical_Event",
+          "Political_Figure",
+          "Landmark_Location",
+          "Legislative_Body",
+          "Legal_Status"
+        ],
+        "relations": [
+          "statehood_date",
+          "president_at_statehood",
+          "location_contains",
+          "governs_entity",
+          "passed_law_on",
+          "historical_context"
+        ]
+      },
+      "noise_filter": "Exclude queries related to non-US states, fictional scenarios not grounded in real US history, or queries asking for subjective opinions rather than factual historical data. Filter out queries where the 'state' identifier is ambiguous without external knowledge."
+    }
+  },
+  {
+    "cluster_id": 16,
+    "protocol": {
+      "intent_id": "6e547c15",
+      "intent_name": "Geographic Entity Attribute Retrieval",
+      "description": "The user seeks specific attributes (population rank, area code, highest point, climate, administrative divisions, historical events, etc.) of US states, counties, cities, or provinces, often using indirect references (movies, landmarks, radio stations, historical figures) to identify the target location.",
+      "guiding_questions": [
+        "What specific attribute (e.g., population rank, area code, highest elevation) is the user asking for?",
+        "What indirect reference (movie, landmark, person, radio station) is used to identify the target location?",
+        "What is the hierarchical relationship between the indirect reference and the target entity (e.g., 'state where X is located')?",
+        "Does the query require filtering by a specific sub-region (county, city, district) within the target entity?",
+        "Is the user asking for a comparative metric (e.g., 'rank in wind energy production') or an absolute value?"
+      ],
+      "target_schema": {
+        "entities": [
+          "AdministrativeTerritory",
+          "City",
+          "County",
+          "State",
+          "Province",
+          "Country"
+        ],
+        "relations": [
+          "located_in",
+          "contains",
+          "named_after",
+          "has_attribute",
+          "borders",
+          "is_capital_of"
+        ]
+      },
+      "noise_filter": "Filter out queries that are purely fictional, contain no resolvable real-world entities, or ask for subjective opinions rather than factual data. Ignore variations in phrasing that do not change the core entity or attribute requested."
+    }
+  },
+  {
+    "cluster_id": 17,
+    "protocol": {
+      "intent_id": "57a9f0cd",
+      "intent_name": "Musician Career & Biographical Entity Resolution",
+      "description": "Resolve complex multi-hop queries to identify specific musicians based on their songs, acting roles, or collaborations, and retrieve their biographical details (birth/death dates, education, family, awards) or career milestones (seasons judged, shows launched).",
+      "guiding_questions": [
+        "How can I identify a specific musician based on a song they performed, a movie role they played, or a collaboration they were part of?",
+        "What biographical details (birthplace, education, death date, family members) are available for a specific identified musician?",
+        "What career milestones (American Idol judging seasons, TV show launches, awards won) are associated with a specific musician?",
+        "How do I trace a chain of relationships (e.g., Song -> Performer -> Movie Role -> Co-star) to find specific information?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Musician",
+          "Song",
+          "Movie/TV Show",
+          "Biographical Event",
+          "Award/Competition",
+          "Collaboration"
+        ],
+        "relations": [
+          "performed_in",
+          "played_role_in",
+          "collaborated_with",
+          "born_in",
+          "educated_at",
+          "judged_in",
+          "wrote_for",
+          "sibling_of",
+          "parent_of",
+          "died_in"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for generic music facts (lyrics, genre definitions, album release years without specific artist context) or queries unrelated to biographical data or specific career milestones of named artists."
+    }
+  },
+  {
+    "cluster_id": 18,
+    "protocol": {
+      "intent_id": "71d390ca",
+      "intent_name": "City Attribute & Event Correlation",
+      "description": "User intent involves identifying specific attributes (population, founding date, mayor, geography, demographics) of a target city, often defined indirectly through a specific event, landmark, organization, or historical figure associated with that location.",
+      "guiding_questions": [
+        "What specific attribute (e.g., population, founding date, mayor) is the user seeking for the target city?",
+        "What indirect identifier (event, person, organization, landmark) defines the target city in the query?",
+        "Is the user asking for a direct fact about the city or a comparison involving the city?",
+        "Does the query require resolving a multi-hop path (Entity A -> City B -> Attribute C)?"
+      ],
+      "target_schema": {
+        "entities": [
+          "City",
+          "Event",
+          "Person",
+          "Organization",
+          "Landmark",
+          "Administrative Region"
+        ],
+        "relations": [
+          "located_in",
+          "hosted_event",
+          "named_after",
+          "headquarters_of",
+          "birthplace_of",
+          "contains_landmark"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for general definitions, simple weather forecasts, or unrelated trivia not tied to a specific city's attributes. Exclude queries where the city is the primary subject without an indirect identifier."
+    }
+  },
+  {
+    "cluster_id": 19,
+    "protocol": {
+      "intent_id": "5507e40a",
+      "intent_name": "Sports Entity History & Achievement Retrieval",
+      "description": "The user seeks to retrieve historical data, specific achievements, and biographical details regarding sports entities (teams, players, leagues) often defined by complex relational constraints (e.g., 'the team the Patriots lost to', 'the player with the most X'). The intent involves identifying a specific entity through a chain of facts and then querying its history, records, or associated events.",
+      "guiding_questions": [
+        "How do I identify a specific sports entity based on a unique achievement or a relationship to another entity?",
+        "What is the historical record (wins, championships, dates) for a specific team or player?",
+        "How can I find biographical details (education, birthplace, career start) for a sports figure?",
+        "What are the specific outcomes of playoff or championship series for a given team?"
+      ],
+      "target_schema": {
+        "entities": [
+          "SportsTeam",
+          "Athlete",
+          "SportsLeague",
+          "SportsEvent",
+          "Award",
+          "Location"
+        ],
+        "relations": [
+          "played_for",
+          "won",
+          "member_of",
+          "hosted_in",
+          "followed_by",
+          "opponent_of"
+        ]
+      },
+      "noise_filter": "Filter out queries asking for current standings, real-time scores, or general definitions of sports rules. Exclude queries that are purely hypothetical or lack a specific entity anchor."
+    }
+  },
+  {
+    "cluster_id": 20,
+    "protocol": {
+      "intent_id": "70196c52",
+      "intent_name": "Birthplace Attribute Retrieval",
+      "description": "The user seeks specific attributes (e.g., country, county, municipality, population, mayor, body of water, historical events) associated with the birthplace of a named entity (person, artist, author, performer). The query often involves a multi-hop reasoning process: identifying the entity from a clue (song, book, title), identifying their birthplace, and then retrieving a specific attribute of that location.",
+      "guiding_questions": [
+        "Who is the person associated with the provided clue (song, book, title, role)?",
+        "What is the specific birthplace (city, town, country) of that person?",
+        "What specific attribute (geographic, demographic, administrative, or historical) is requested for that birthplace?",
+        "How does the birthplace relate to the requested attribute (e.g., is it the capital of a county, near a river, or has a specific population rank)?",
+        "Are there any alternative names, former names, or specific contexts (e.g., 'in 1935', 'during the 2008 Olympics') that define the target location?"
+      ],
+      "target_schema": {
+        "entities": [
+          "Person",
+          "Birthplace",
+          "Administrative Division",
+          "Geographic Feature",
+          "Historical Event",
+          "Organization"
+        ],
+        "relations": [
+          "born_in",
+          "located_in",
+          "contains",
+          "near",
+          "is_capital_of",
+          "is_seat_of",
+          "had_event_in",
+          "is_home_to"
+        ]
+      },
+      "noise_filter": "Filter out queries where the primary intent is to find the person themselves given only a location clue, or queries asking for the person's biography unrelated to their birthplace attributes. Exclude queries that are purely about the entity's career or works without linking back to a specific attribute of their birth location."
+    }
+  }
+]

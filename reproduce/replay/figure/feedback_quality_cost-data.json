@@ -1,0 +1,228 @@
+{
+  "musique": {
+    "IRCoT": {
+      "N": 1000,
+      "EM": 35.2,
+      "F1": 41.26065699006875,
+      "totals": {
+        "q_calls": 9724,
+        "q_prompt": 71550389,
+        "q_completion": 464163,
+        "r_calls": 1000,
+        "r_prompt": 1759382,
+        "r_completion": 219759,
+        "q_total": 72014552,
+        "r_total": 1979141,
+        "all_total": 73993693
+      },
+      "means": {
+        "q_calls": 9.724,
+        "q_prompt": 71550.389,
+        "q_completion": 464.163,
+        "r_calls": 1.0,
+        "r_prompt": 1759.382,
+        "r_completion": 219.759,
+        "q_total": 72014.552,
+        "r_total": 1979.141,
+        "all_total": 73993.693
+      },
+      "display": {
+        "EM": "35.20",
+        "F1": "41.26",
+        "q_calls": "9.724",
+        "r_calls": "1.000",
+        "q_total_k": "72.015",
+        "r_total_k": "1.979",
+        "all_total_k": "73.994",
+        "r_prompt": "1759"
+      }
+    },
+    "ChainRAG": {
+      "N": 1000,
+      "EM": 45.2,
+      "F1": 57.31931068587416,
+      "totals": {
+        "q_calls": 10047,
+        "q_prompt": 13585099,
+        "q_completion": 88602,
+        "r_calls": 1000,
+        "r_prompt": 5211017,
+        "r_completion": 430650,
+        "q_total": 13673701,
+        "r_total": 5641667,
+        "all_total": 19315368
+      },
+      "means": {
+        "q_calls": 10.047,
+        "q_prompt": 13585.099,
+        "q_completion": 88.602,
+        "r_calls": 1.0,
+        "r_prompt": 5211.017,
+        "r_completion": 430.65,
+        "q_total": 13673.701,
+        "r_total": 5641.667,
+        "all_total": 19315.368
+      },
+      "display": {
+        "EM": "45.20",
+        "F1": "57.32",
+        "q_calls": "10.047",
+        "r_calls": "1.000",
+        "q_total_k": "13.674",
+        "r_total_k": "5.642",
+        "all_total_k": "19.315",
+        "r_prompt": "5211"
+      }
+    },
+    "YuxiRAG": {
+      "N": 1000,
+      "EM": 33.3,
+      "F1": 40.281901193734555,
+      "totals": {
+        "q_calls": 1000,
+        "q_prompt": 874698,
+        "q_completion": 51521,
+        "r_calls": 1000,
+        "r_prompt": 824896,
+        "r_completion": 189962,
+        "q_total": 926219,
+        "r_total": 1014858,
+        "all_total": 1941077
+      },
+      "means": {
+        "q_calls": 1.0,
+        "q_prompt": 874.698,
+        "q_completion": 51.521,
+        "r_calls": 1.0,
+        "r_prompt": 824.896,
+        "r_completion": 189.962,
+        "q_total": 926.219,
+        "r_total": 1014.858,
+        "all_total": 1941.077
+      },
+      "display": {
+        "EM": "33.30",
+        "F1": "40.28",
+        "q_calls": "1.000",
+        "r_calls": "1.000",
+        "q_total_k": "0.926",
+        "r_total_k": "1.015",
+        "all_total_k": "1.941",
+        "r_prompt": "825"
+      }
+    }
+  },
+  "2wiki": {
+    "IRCoT": {
+      "N": 1000,
+      "EM": 67.3,
+      "F1": 73.33077228327228,
+      "totals": {
+        "q_calls": 7946,
+        "q_prompt": 57224378,
+        "q_completion": 372437,
+        "r_calls": 1000,
+        "r_prompt": 1501298,
+        "r_completion": 91723,
+        "q_total": 57596815,
+        "r_total": 1593021,
+        "all_total": 59189836
+      },
+      "means": {
+        "q_calls": 7.946,
+        "q_prompt": 57224.378,
+        "q_completion": 372.437,
+        "r_calls": 1.0,
+        "r_prompt": 1501.298,
+        "r_completion": 91.723,
+        "q_total": 57596.815,
+        "r_total": 1593.021,
+        "all_total": 59189.836
+      },
+      "display": {
+        "EM": "67.30",
+        "F1": "73.33",
+        "q_calls": "7.946",
+        "r_calls": "1.000",
+        "q_total_k": "57.597",
+        "r_total_k": "1.593",
+        "all_total_k": "59.190",
+        "r_prompt": "1501"
+      }
+    },
+    "ChainRAG": {
+      "N": 1000,
+      "EM": 62.9,
+      "F1": 69.49168692418692,
+      "totals": {
+        "q_calls": 8049,
+        "q_prompt": 11091012,
+        "q_completion": 70514,
+        "r_calls": 1000,
+        "r_prompt": 4180851,
+        "r_completion": 238818,
+        "q_total": 11161526,
+        "r_total": 4419669,
+        "all_total": 15581195
+      },
+      "means": {
+        "q_calls": 8.049,
+        "q_prompt": 11091.012,
+        "q_completion": 70.514,
+        "r_calls": 1.0,
+        "r_prompt": 4180.851,
+        "r_completion": 238.818,
+        "q_total": 11161.526,
+        "r_total": 4419.669,
+        "all_total": 15581.195
+      },
+      "display": {
+        "EM": "62.90",
+        "F1": "69.49",
+        "q_calls": "8.049",
+        "r_calls": "1.000",
+        "q_total_k": "11.162",
+        "r_total_k": "4.420",
+        "all_total_k": "15.581",
+        "r_prompt": "4181"
+      }
+    },
+    "YuxiRAG": {
+      "N": 1000,
+      "EM": 50.7,
+      "F1": 57.31996642246643,
+      "totals": {
+        "q_calls": 1000,
+        "q_prompt": 907547,
+        "q_completion": 45807,
+        "r_calls": 1000,
+        "r_prompt": 979637,
+        "r_completion": 91378,
+        "q_total": 953354,
+        "r_total": 1071015,
+        "all_total": 2024369
+      },
+      "means": {
+        "q_calls": 1.0,
+        "q_prompt": 907.547,
+        "q_completion": 45.807,
+        "r_calls": 1.0,
+        "r_prompt": 979.637,
+        "r_completion": 91.378,
+        "q_total": 953.354,
+        "r_total": 1071.015,
+        "all_total": 2024.369
+      },
+      "display": {
+        "EM": "50.70",
+        "F1": "57.32",
+        "q_calls": "1.000",
+        "r_calls": "1.000",
+        "q_total_k": "0.953",
+        "r_total_k": "1.071",
+        "all_total_k": "2.024",
+        "r_prompt": "980"
+      }
+    }
+  }
+}
